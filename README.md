@@ -1,50 +1,30 @@
 <!-- ⚡ 'Simplicity is the ultimate sophistication'-->
 
 <p align="center">
-  <img src="assets/me_in_rivendell_animation.gif" alt="Erdogan Ersin Keskin" width="480"/>
+  <img src="assets/me_in_rivendell_animation.webp" alt="Illustration of Erdogan coding at a window overlooking Rivendell" width="100%"/>
 </p>
 
-<!-- About Me Section with Gradient Border -->
-
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="100%" />
-</div>
-
 ```csharp
-public class AboutMe
+public sealed record AboutMe
 {
-    public string CreatorName { get; } = "Erdogan Ersin Keskin";
-    public string CreatorTitle { get; } = "Electronics and Communication Engineer | .NET Enthusiast | Content Creator";
-    public string CreatorOneLineIntroducer { get; } = "An engineer who tries to build meaningful things as a solo developer";
-    public string CreatorLocation { get; } = "Rivendell, Middle-earth"; // in my mind :)
-    public string CreatorFocus { get; } = "Human-centric tools for good | Sustainability";
-    public string CreatorApproach { get; } = "Building robust and useful things that do not die";
-    
-    public List<string> CreatorInventory { get; } = new List<string> 
-    { 
-        "C#", 
-        ".NET", 
-        "Modern technologies when needed"
+    public string Name => "Erdogan Ersin Keskin";
+    public string Title => "Electronics and Communication Engineer | .NET Enthusiast | Content Creator";
+    public string OneLineIntroducer => "An engineer who tries to build meaningful things as a solo developer";
+    public string Location => "Rivendell, Middle-earth"; // in my mind :)
+    public string Focus => "Human-centric tools for good | Sustainability";
+    public string Approach => "Building robust and useful things that do not die";
+
+    public string[] Inventory => ["C#", ".NET", "Modern technologies when needed"];
+
+    public (string Name, string Definition, string[] Tools) CurrentProject =>
+        ("Project: A4B2D7", "", ["VS Code", "GitHub Copilot", "Visual Studio"]);
+
+    public Dictionary<string, string> NearFutureAims => new()
+    {
+        ["🤖 MCP Experience"] = "Creating useful MCPs for tiny daily problems",
+        ["☁️ Life-cycle"] = "Longevity-based tools development",
+        ["⚡ Launch"] = "First launch with B2C concept",
     };
-
-    internal (string Name, string Definition, List<string> Tools) GetCurrentProject()
-    {
-        var projectName = "Project: A4B2D7";
-        var projectDefinition = string.Empty;
-        var projectTools = new List<string> { "VS Code", "GitHub Copilot", "Visual Studio" };
-
-        return (projectName, projectDefinition, projectTools);
-    }
-
-    internal Dictionary<string, string> GetNearFutureAims()
-    {
-        return new Dictionary<string, string>
-        {
-            { "🤖 MCP Experience", "Creating useful MCPs for tiny daily problems" },
-            { "☁️ Life-cycle", "Longevity-based tools development" },
-            { "⚡ Launch", "First launch with B2C concept" }
-        };
-    }
 }
 ```
 
